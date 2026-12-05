@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}DNS Intelligence{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>DNS Intelligence</h1><p>Every name lookup on the network: who asked, what's new, what's blocked, what looks wrong</p></div>
+  <div class="actions"><div class="seg" id="rangeSeg"><button data-h="1">1 h</button><button data-h="24" class="on">24 h</button><button data-h="168">7 d</button></div></div>
+</div>
+<div class="banner" id="waitBanner" style="margin-bottom:14px;display:none"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#hourglass"/></svg>
+  <div><b>Waiting for the first DNS log lines.</b> This page fills itself once your firewall's resolver (for example Unbound on OPNsense, with query logging on) sends its log to this machine's syslog port. The Integrations page shows whether lines are arriving.</div></div>
+<div class="grid g-4" style="margin-bottom:14px">
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#search-code"/></svg>Queries</div><div class="value" id="kQ">—</div><div class="foot" id="kQf">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#shield-ban"/></svg>Blocked</div><div class="value" id="kB">—</div><div class="foot" id="kBf">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#eye"/></svg>Tracker share</div><div class="value"><span id="kT">—</span><small>%</small></div><div class="foot">ads + analytics lookups</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#sparkles"/></svg>Newly seen domains</div><div class="value" id="kN">—</div><div class="foot">first-ever lookups in window</div></div>
+</div>
+<div class="panel" style="margin-bottom:14px"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#activity"/></svg><h3>Query volume</h3>
+  <div class="right"><span class="legend-item"><i style="background:var(--cyan)"></i>Queries</span><span class="legend-item"><i style="background:var(--red)"></i>Blocked</span></div></div>
+  <div class="panel-b"><div id="vol"></div></div></div>
+<div class="grid g-3" style="margin-bottom:14px">
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#monitor"/></svg><h3>Busiest devices</h3></div><div class="panel-b flush" id="clients"></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#globe"/></svg><h3>Top domains</h3></div><div class="panel-b flush" id="top"></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#triangle-alert"/></svg><h3>Suspicious lookups</h3><span class="sub">DGA-like · tunnelling</span></div><div class="panel-b flush" id="sus"></div></div>
+</div>
+<div class="grid g-2">
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#sparkles"/></svg><h3>Newly observed domains</h3><span class="sub">a classic early-warning signal</span></div><div class="panel-b flush scroll" style="max-height:420px;overflow:auto" id="nod"></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#shield-ban"/></svg><h3>Blocked &amp; trackers</h3></div><div class="panel-b flush" id="blk"></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/vendor/uPlot.iife.min.js"></script>
+<script src="/static/js/page-dns.js"></script>
+{% endblock %}

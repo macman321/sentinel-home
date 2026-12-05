@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Traffic{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Traffic Analytics</h1><p id="tSub">Everything the house sends and receives over the internet, live from the firewall</p>
+    <div class="scope-tabs" style="margin:12px 0 0" id="scopeSeg" role="tablist" aria-label="Whose traffic">
+      <button role="tab" data-scope="home" class="on" aria-selected="true">
+        <span class="st-ic"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#house"/></svg></span>
+        <span class="st-tx"><b>Whole home</b><small id="stHome">all devices · needs the firewall</small></span></button>
+      <button role="tab" data-scope="mac" aria-selected="false">
+        <span class="st-ic"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#monitor"/></svg></span>
+        <span class="st-tx"><b>Just this machine</b><small id="stMac">the computer running Sentinel Home</small></span></button>
+    </div></div>
+</div>
+<div class="grid g-4" style="margin-bottom:14px">
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#arrow-down-left"/></svg><span id="lIn">Download now</span></div><div class="value" id="tIn" style="color:var(--cyan)">—</div><div class="foot" id="tInPk">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#arrow-up-right"/></svg><span id="lOut">Upload now</span></div><div class="value" id="tOut" style="color:var(--violet)">—</div><div class="foot" id="tOutPk">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#zap"/></svg>Peak (live window)</div><div class="value" id="tPeak">—</div><div class="foot">combined in + out</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#database"/></svg><span id="lVol">Transferred (live window)</span></div><div class="value" id="tVol">—</div><div class="foot" id="tVolFoot">since page load window</div></div>
+</div>
+<div class="panel" style="margin-bottom:14px">
+  <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#activity"/></svg><h3 id="chartTitle">Internet throughput</h3><span class="sub" id="chartSub">streaming</span>
+    <div class="right"><span class="legend-item"><i style="background:var(--cyan)"></i>Download</span><span class="legend-item"><i style="background:var(--violet)"></i>Upload</span></div></div>
+  <div class="panel-b"><div id="liveChart"></div></div>
+</div>
+
+<!-- Whole home -->
+<div id="homeView">
+  <div class="grid g-2 stack-sm" style="margin-bottom:14px">
+    <div class="panel">
+      <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#monitor"/></svg><h3>Busiest devices right now</h3><span class="sub" id="devLiveSub">firewall · refreshed every 10 s</span></div>
+      <div class="panel-b flush scroll" style="max-height:440px;overflow:auto" id="devLive"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#waypoints"/></svg><h3>Network-wide flows</h3><span class="sub" id="flowSub">NetFlow from the firewall</span>
+        <div class="right"><div class="seg" id="rangeSeg"><button data-h="1">1h</button><button data-h="6" class="on">6h</button><button data-h="24">24h</button></div></div></div>
+      <div class="panel-b"><div id="histChart"></div><div class="dim" id="histFoot" style="font-size:11.5px;margin-top:6px"></div></div>
+      <div class="panel-b flush scroll" style="max-height:250px;overflow:auto;border-top:1px solid var(--line)" id="devHist"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Just this machine -->
+<div id="macView" style="display:none">
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#cpu"/></svg><h3>Top talkers by process</h3><span class="sub">2 s sample · refreshed every 5 s</span></div>
+    <div class="panel-b flush" id="procs"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/vendor/uPlot.iife.min.js"></script>
+<script src="/static/js/live-chart.js"></script>
+<script src="/static/js/page-traffic.js"></script>
+{% endblock %}

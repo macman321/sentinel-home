@@ -1,0 +1,32 @@
+# Your own settings and secrets
+sentinel.config.yaml
+.env
+.env.*
+!.env.example
+
+# Runtime data: device lists, people, captures, password hash, logs
+data/
+logs/
+captures/
+*.pcap
+*.pcapng
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.mmdb
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editors, OS, tooling
+.DS_Store
+*.bak
+*.backup
+*.swp
+.idea/
+.vscode/
+node_modules/

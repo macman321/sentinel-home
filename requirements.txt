@@ -1,0 +1,19 @@
+# Sentinel Home runtime dependencies (Python 3.10+). Versions are the ones the test suite was run with.
+Flask==3.1.3
+Flask-Limiter==3.11.0
+flask-sock==0.7.0
+bcrypt==5.0.0
+psutil==7.2.2
+PyYAML==6.0.3
+# Cloudflare Access JWT verification (optional feature, app/security.py)
+PyJWT==2.15.1
+cryptography==50.0.2
+# firewall API, threat-intel downloads
+requests==2.32.5
+maxminddb==2.8.2
+# map tiles (optional feature): compositing two tile layers
+pillow>=10
+# device names announced on the network (discovery.identity)
+zeroconf>=0.132
+# tests
+pytest==8.4.2

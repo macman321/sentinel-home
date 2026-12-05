@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Inside the house{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Inside the house</h1><p>What the switch mirror sees: device-to-device traffic the firewall never routes, every TLS fingerprint, and 24 h of raw packets</p></div>
+  <div class="actions">
+    <span class="chip" id="sensorChip"><span class="status-dot off"></span>Connecting</span>
+    <div class="seg" id="rangeSeg"><button data-h="1">1 h</button><button data-h="24" class="on">24 h</button><button data-h="168">7 d</button></div>
+  </div>
+</div>
+
+<div class="banner" id="waitBanner" style="margin-bottom:14px;display:none"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#hourglass"/></svg>
+  <div id="waitText"></div></div>
+
+<div class="grid g-4" style="margin-bottom:14px">
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#arrow-left-right"/></svg>Connections seen</div><div class="value" id="kC">—</div><div class="foot" id="kCf">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#house-wifi"/></svg>In-house conversations</div><div class="value" id="kE">—</div><div class="foot" id="kEf">device pairs talking directly</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#binary"/></svg>TLS fingerprints</div><div class="value" id="kF">—</div><div class="foot" id="kFf">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#hard-drive"/></svg>Packet buffer</div><div class="value" id="kP">—</div><div class="foot" id="kPf">&nbsp;</div></div>
+</div>
+
+<div class="panel" style="margin-bottom:14px"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#activity"/></svg><h3>Connections over time</h3>
+  <div class="right"><span class="legend-item"><i style="background:var(--cyan)"></i>To the internet</span><span class="legend-item"><i style="background:#9d7bff"></i>Inside the house</span></div></div>
+  <div class="panel-b"><div id="vol"></div></div></div>
+
+<div class="grid g-2" style="margin-bottom:14px">
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#house-wifi"/></svg><h3>Device-to-device</h3><span class="sub">east-west traffic · invisible to the firewall</span></div>
+    <div class="panel-b flush scroll" style="max-height:460px;overflow:auto" id="ew"></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#sparkles"/></svg><h3>New fingerprints</h3><span class="sub">software a device hasn't used before</span></div>
+    <div class="panel-b flush scroll" style="max-height:460px;overflow:auto" id="newfp"></div></div>
+</div>
+
+<div class="grid g-3" style="margin-bottom:14px">
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#radar"/></svg><h3>Lateral movement</h3><span class="sub">fan-out · failed attempts</span></div><div class="panel-b flush" id="scan"></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#search-code"/></svg><h3>DNS around the firewall</h3><span class="sub">lookups that skip the filter</span></div><div class="panel-b flush" id="byp"></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#lock"/></svg><h3>Unencrypted web</h3><span class="sub">clear-text HTTP</span></div><div class="panel-b flush scroll" style="max-height:360px;overflow:auto" id="http"></div></div>
+</div>
+
+<div class="grid g-2" style="margin-bottom:14px">
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#binary"/></svg><h3>TLS client fingerprints (JA4)</h3><span class="sub">what software is making encrypted connections</span></div>
+    <div class="panel-b flush scroll" style="max-height:420px;overflow:auto" id="ja4"></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#monitor"/></svg><h3>Busiest devices</h3><span class="sub">bytes up / down on the wire</span></div>
+    <div class="panel-b flush scroll" style="max-height:420px;overflow:auto" id="talk"></div></div>
+</div>
+
+<div class="grid g-2">
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#triangle-alert"/></svg><h3>Sensor notices</h3><span class="sub">Zeek protocol findings</span></div>
+    <div class="panel-b flush scroll" style="max-height:360px;overflow:auto" id="notices"></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#scan-eye"/></svg><h3>Sensor</h3><span class="sub" id="sensSub"></span></div>
+    <div class="panel-b flush" id="sens"></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/vendor/uPlot.iife.min.js"></script>
+<script src="/static/js/page-inside.js"></script>
+{% endblock %}

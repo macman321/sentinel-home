@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Forensics{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Forensics</h1><p>Packet captures taken by this machine</p></div>
+  <div class="actions"><button class="btn primary" id="btnCap"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#circle-dot"/></svg>Capture 60 s</button></div>
+</div>
+<div class="banner" id="capBanner" style="margin-bottom:14px;display:none"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#lock-keyhole"/></svg>
+  <div><b>This user may not capture packets yet.</b> Raw capture is normally limited to root. On macOS, Wireshark's <span class="mono">ChmodBPF</span> helper grants it; on Linux, give <span class="mono">tcpdump</span> the capture capability. The README has the steps. Never run the dashboard as root.</div></div>
+<div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#hard-drive"/></svg><h3>Capture library</h3><span class="sub" id="capCount"></span></div>
+  <div class="panel-b flush" id="caps"></div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/page-forensics.js"></script>{% endblock %}

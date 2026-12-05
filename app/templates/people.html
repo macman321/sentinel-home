@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}People &amp; Places{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>People &amp; Places</h1><p id="ppSub">Who owns which device, from names devices announce, claims, and when they come and go</p></div>
+  <div class="actions"><span class="chip" id="invChip"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#radar"/></svg><span id="invLabel">firewall inventory</span></span></div>
+</div>
+<div class="grid g-4" style="margin-bottom:14px">
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#users"/></svg>People with devices</div><div class="value" id="kPeople">—</div><div class="foot" id="kPeopleFoot">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#smartphone"/></svg>Personal devices owned</div><div class="value" id="kOwned">—</div><div class="foot" id="kOwnedFoot">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#scan-search"/></svg>Waiting for an owner</div><div class="value" id="kUnassigned">—</div><div class="foot" id="kSugFoot">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#scan-face"/></svg>Devices identified by name</div><div class="value" id="kNamed">—</div><div class="foot" id="kNamedFoot">&nbsp;</div></div>
+</div>
+
+<div class="pp-people" id="peopleCards"></div>
+
+<div class="grid g-main" style="margin-top:14px">
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#scan-search"/></svg><h3>Waiting for an owner</h3>
+      <span class="sub">private Wi-Fi addresses hide the owner · assign, accept a suggestion, or use Claim on a person's card</span></div>
+    <div class="panel-b flush" id="unassigned"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#info"/></svg><h3>Make every device findable</h3></div>
+    <div class="panel-b pp-howto">
+      <p>On each iPhone, iPad and Watch, about two minutes:</p>
+      <ol>
+        <li><b>Settings → General → About → Name</b>: use the owner's name, e.g. <span class="mono">Alex's iPhone</span>.</li>
+        <li><b>Settings → Wi-Fi → (i) next to the home network → Private Wi-Fi Address → Fixed</b>. Only affects this network.</li>
+      </ol>
+      <p class="dim">Fixed keeps the same address on this network, so ownership sticks. Rotating addresses look like a new device every couple of weeks.</p>
+      <p class="dim">Sentinel Home never reads message content or decrypts traffic. Ownership comes from names devices announce, claims, and when they join or leave Wi-Fi.</p>
+    </div>
+  </div>
+</div>
+
+<div class="grid g-2" style="margin-top:14px">
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#house"/></svg><h3>Rooms</h3><span class="sub">room names devices announce</span></div><div class="panel-b flush" id="rooms"></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#layers"/></svg><h3>Ecosystems</h3></div><div class="panel-b" id="ecos"></div></div>
+</div>
+
+<div class="pp-modal" id="claimModal" hidden>
+  <div class="pp-dialog">
+    <div class="pp-dh"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#hand"/></svg><h3 id="cmTitle">Claim a device</h3></div>
+    <div id="cmBody"></div>
+    <div class="pp-dact"><button class="btn" id="cmCancel">Cancel</button></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/page-people.js"></script>{% endblock %}

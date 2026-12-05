@@ -1,0 +1,261 @@
+# Sentinel Home settings.
+#
+# Copy this file to  sentinel.config.yaml  (./setup.sh does it for you) and edit the copy.
+# sentinel.config.yaml is git-ignored, so your own network details never end up in a repository.
+#
+# Every value below is the built-in default. You can delete anything you do not want to change.
+# Passwords and API keys never go in this file: it only names an environment variable, and the
+# value lives in the git-ignored  .env  file next to it (see .env.example).
+#
+# After editing, check the file with:   .venv/bin/python -m sentinel_home check
+# and restart the dashboard for changes to take effect.
+
+# ---------------------------------------------------------------------------------------------
+# The dashboard web page
+# ---------------------------------------------------------------------------------------------
+server:
+  # Which address the dashboard listens on. 127.0.0.1 means "this computer only" and is the safe
+  # choice. Do NOT change it to 0.0.0.0 to make it reachable from the internet: put it behind an
+  # HTTPS reverse proxy or tunnel instead (see README, "Remote access").
+  host: 127.0.0.1
+  # Port number for the dashboard: http://127.0.0.1:8780
+  port: 8780
+  # Set to true when people reach the dashboard over HTTPS (reverse proxy or tunnel). The login
+  # cookie is then marked "Secure" so browsers never send it over plain HTTP.
+  behind_https: false
+  # The public address, if any, e.g. https://dashboard.example.com (needed for live charts when
+  # the dashboard is behind a proxy). Leave empty when you only use it on this computer.
+  public_url: ""
+  # How long a login lasts, in hours.
+  session_hours: 8
+
+# ---------------------------------------------------------------------------------------------
+# Signing in. The password itself is set with ./setup.sh and stored only as a bcrypt hash in
+# data/auth.json; there is no default password.
+# ---------------------------------------------------------------------------------------------
+auth:
+  # How many password attempts one address may make before it has to wait.
+  login_rate_limit: "10 per minute"
+  # Optional extra gate for people who publish the dashboard through Cloudflare Access.
+  # When enabled, every request that arrives through Cloudflare must carry a valid Access token;
+  # the dashboard password is still required as well.
+  cloudflare_access:
+    enabled: false
+    # Your Zero Trust team domain, e.g. your-team.cloudflareaccess.com
+    team_domain: ""
+    # The application's "Audience (AUD) tag" from the Access application page.
+    audience: ""
+
+# ---------------------------------------------------------------------------------------------
+# Where runtime files are kept (databases, logs, captures). Relative to this folder.
+# ---------------------------------------------------------------------------------------------
+paths:
+  data_dir: data
+
+# ---------------------------------------------------------------------------------------------
+# Your home network
+# ---------------------------------------------------------------------------------------------
+network:
+  # Your home subnet(s). Most home routers use 192.168.1.0/24 or 192.168.0.0/24. Only addresses
+  # inside these subnets are treated as "your devices"; discovery only ever scans these.
+  subnets: ["192.168.1.0/24"]
+  # Optional: IPv6 prefixes your provider hands out, e.g. ["2001:db8:1:1::/64"]
+  ipv6_prefixes: []
+  # Your router's address.
+  gateway: 192.168.1.1
+  # Name shown in the top bar.
+  label: Home
+  # Devices you want named and marked as infrastructure. type is one of:
+  # router, switch, ap, server, computer, tv, camera, speaker, plug, iot, console
+  # Example:
+  #   known_devices:
+  #     - {ip: 192.168.1.2, name: "Office switch", type: switch, role: "Wired network"}
+  #     - {ip: 192.168.1.3, name: "Hallway access point", type: ap}
+  known_devices: []
+  # Addresses that must never be quarantined (the gateway and this computer are always protected).
+  protected_ips: []
+  # Set to true if you know your smart-home devices share the main network and accept that; the
+  # finding then stays visible but stops lowering the score.
+  iot_segmentation_acknowledged: false
+  # Devices first seen before this moment are not flagged as "new". Example: "2026-01-31T00:00:00"
+  baseline_until: null
+  # Where to draw "home" on the Connections globe. Use your city, never your exact address.
+  # Leave lat/lng empty to draw no home marker.
+  home_location:
+    label: Home
+    lat: null
+    lng: null
+
+# ---------------------------------------------------------------------------------------------
+# Integrations. Each has  enabled: true/false.  Only the first two are on by default; they look
+# at this computer only. Everything else is off until you turn it on.
+# ---------------------------------------------------------------------------------------------
+
+# Ping and DNS checks from this computer: is the router up, is the internet up, how fast.
+health:
+  enabled: true
+  # Seconds between rounds of checks.
+  interval_seconds: 60
+  # What to ping. The special host "gateway" means network.gateway above.
+  ping_targets:
+    - {host: gateway, label: Gateway}
+    - {host: 1.1.1.1, label: Cloudflare DNS}
+    - {host: 9.9.9.9, label: Quad9 DNS}
+  # DNS servers to time. "system" means whatever this computer normally uses.
+  dns_servers:
+    - {server: system, label: System resolver}
+    - {server: 1.1.1.1, label: Cloudflare DNS}
+  # The name looked up for the DNS check.
+  dns_test_name: example.com
+  # Which ping target stands for "the internet is up".
+  internet_target: 1.1.1.1
+
+# This computer's own network activity: throughput, open connections, traffic per app.
+# Nothing about other devices.
+local_sensor:
+  enabled: true
+  # Network interface to measure. "auto" follows the default route.
+  interface: auto
+  # List this computer's open internet connections (uses lsof).
+  connections: true
+  # Traffic per application (macOS only; uses nettop).
+  process_traffic: true
+
+# Finds the devices on your subnet with a ping sweep (needs nmap) and the names they announce.
+# Only scan a network you own.
+discovery:
+  enabled: false
+  # Minutes between sweeps.
+  interval_minutes: 15
+  # Also listen for the names devices announce (Bonjour/mDNS, UPnP).
+  identity: true
+  # Allow the "Port scan" button on a device page (an nmap service scan of that one device).
+  port_scan: false
+
+# SENSITIVE. Tracks when each device joins and leaves the network and shows who is home.
+# Only turn this on for your own household, and tell the people in it.
+presence:
+  enabled: false
+  # The people in your household, for the People page. Example:
+  #   people:
+  #     - {name: Alex, aliases: [alex], role: adult}
+  #     - {name: Sam}
+  people: []
+
+# OPNsense firewall (optional). Reads the device list, live traffic and security status through
+# its API. Create an API key in OPNsense (System > Access > Users) and put it in .env.
+opnsense:
+  enabled: false
+  # The firewall's web address. Must be https.
+  url: https://192.168.1.1
+  # NAMES of the environment variables that hold the API key and secret (the values go in .env).
+  api_key_env: OPNSENSE_API_KEY
+  api_secret_env: OPNSENSE_API_SECRET
+  # Check the firewall's TLS certificate. Leave this on. For a self-signed certificate, either
+  # give its certificate file in ca_file, or pin its fingerprint below.
+  verify_tls: true
+  ca_file: ""
+  # Optional: SHA-256 fingerprint of the firewall's certificate (64 hex digits, colons allowed).
+  fingerprint_sha256: ""
+  # Firewall alias that holds quarantined addresses. You create the alias and its block rule in
+  # OPNsense yourself; Sentinel Home only adds and removes addresses in it, after you approve.
+  quarantine_alias: SENTINEL_QUARANTINE
+  # Interface names as OPNsense shows them.
+  lan_interface: LAN
+  wan_interface: wan
+  # Use the firewall's DHCP and ARP tables as the device list.
+  inventory: true
+  # Show whole-home live traffic from the firewall.
+  live_traffic: true
+
+# Receives log lines your firewall sends (firewall log, DNS queries, intrusion alerts, DHCP).
+# In the firewall, point "remote logging" at this computer and the port below.
+syslog:
+  enabled: false
+  # Address to listen on. 0.0.0.0 is needed for the firewall to reach it; allow_peers limits who.
+  host: 0.0.0.0
+  # Port (UDP and TCP). Above 1024 so it needs no special rights.
+  port: 5514
+  # Only accept log lines from these addresses, e.g. ["192.168.1.1"]. Empty = accept from anyone
+  # on your network.
+  allow_peers: []
+  # Addresses of switches or access points that also send their log here, e.g. ["192.168.1.2"]
+  network_devices: []
+
+# Per-device traffic history from NetFlow. Needs the goflow2 program (not bundled, see README)
+# and NetFlow export switched on in the firewall.
+netflow:
+  enabled: false
+  # Name or full path of the goflow2 program.
+  goflow2_path: goflow2
+  # Address and port goflow2 listens on for NetFlow.
+  listen: 0.0.0.0:2055
+
+# SENSITIVE. Zeek on a switch mirror port: sees device-to-device traffic inside your home
+# (connection records and TLS fingerprints, not message content). Needs Zeek installed and a
+# managed switch that can mirror a port. Only use on your own network; tell the household.
+zeek:
+  enabled: false
+  # The network interface the mirrored traffic arrives on, e.g. eth1 or en5.
+  interface: ""
+  # Name or full path of the zeek program.
+  zeek_path: zeek
+  # Days of rotated Zeek logs to keep.
+  archive_days: 14
+
+# SENSITIVE. Records network packets to disk: a rolling buffer plus the "Capture 60 s" button.
+# This is household traffic. Only use on your own network; tell the household. Needs tcpdump and
+# permission to capture without root.
+packet_capture:
+  enabled: false
+  # Interface to record, e.g. eth1 or en5.
+  interface: ""
+  # Folder for the rolling buffer. Empty = data/pcap/ring
+  directory: ""
+  # Keep at most this many hours ...
+  hours: 24
+  # ... or this many gigabytes, whichever is reached first.
+  max_gb: 20
+  # Always leave this many gigabytes free on the disk.
+  min_free_gb: 20
+  # Encrypted (port 443) traffic is cut to this many bytes per packet: headers only, no payload.
+  encrypted_snaplen: 128
+
+# Downloads public lists of known-bad addresses (abuse.ch, Spamhaus) once a day and checks your
+# traffic against them. This computer contacts those services; nothing about you is uploaded.
+threat_intel:
+  enabled: false
+  # NAME of the environment variable with an optional free abuse.ch Auth-Key (adds two more lists).
+  abusech_key_env: ABUSECH_AUTH_KEY
+  # Also download the free DB-IP Lite database to show the country and network of each address.
+  geoip: true
+
+# Street-level map on the Connections globe. When on, your BROWSER loads map images from a public
+# tile service (Esri), which therefore sees your IP address and which areas you look at.
+map_tiles:
+  enabled: false
+  # Folder for cached map images. Empty = data/tiles
+  cache_dir: ""
+
+# SENSITIVE. Response actions: propose blocking an address or quarantining a device, then approve
+# it yourself on the Automation page. Nothing is ever changed on the firewall automatically.
+# Without the opnsense integration, approvals are dry runs.
+automation:
+  enabled: false
+  # Never have more than this many devices quarantined at once.
+  max_quarantine: 3
+
+# Checks once a minute that the firewall and its internet link are healthy (needs opnsense).
+firewall_watch:
+  enabled: false
+
+# Saves a copy of the firewall configuration once a day into data/backups (needs opnsense).
+# The copy contains password hashes; the folder is readable only by you.
+firewall_backup:
+  enabled: false
+  # How many copies to keep.
+  keep: 30
+
+# Demo mode: made-up data on every page, nothing on your network is touched.
+# Usually started with  ./run.sh --demo  instead of changing this.
+demo: false

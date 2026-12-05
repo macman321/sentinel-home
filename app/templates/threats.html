@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Threats{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Threats &amp; Findings</h1><p>One queue: exposure, asset hygiene, segmentation and availability</p></div>
+  <div class="actions"><div class="seg" id="sevSeg"><button data-v="all" class="on">All</button><button data-v="high">High+</button><button data-v="medium">Medium</button><button data-v="low">Low / info</button></div></div>
+</div>
+<div class="grid side-340" style="grid-template-columns:minmax(0,1fr) 340px">
+  <div class="panel"><div class="panel-b flush" id="queue"></div></div>
+  <div class="grid" style="align-content:start">
+    <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#chart-column"/></svg><h3>By category</h3></div><div class="panel-b" id="byCat"></div></div>
+    <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#satellite-dish"/></svg><h3>Detection sources</h3></div>
+      <div class="panel-b flush">
+        {% set srcs = [
+          (features.discovery or features.opnsense, "Asset discovery", "device list, new and unidentified devices"),
+          (port_scan, "Exposure scanning", "on-demand port scan of one device"),
+          (features.health, "Availability probes", "ping and DNS from this machine"),
+          (features.syslog, "Firewall alerts", "intrusion alerts and DNS log sent by syslog"),
+          (features.threat_intel, "Threat intelligence", "public lists of known-bad addresses"),
+          (features.presence, "Presence and integrity", "new devices, gateway identity changes"),
+          (features.zeek, "Mirror-port sensor", "device-to-device traffic (Zeek)"),
+        ] %}
+        {% for on, name, what in srcs %}
+        <div class="feed-stat"><span class="status-dot {{ 'ok' if on else 'off' }}"></span><div class="grow">{{ name }}<div class="dim">{{ what }}{{ '' if on else ' · off' }}</div></div></div>
+        {% endfor %}
+      </div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/page-threats.js"></script>{% endblock %}

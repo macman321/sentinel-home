@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <meta name="sentinel-client" content='{{ client | tojson }}'>
+  <title>{% block title %}Sentinel{% endblock %} · Sentinel Home</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232ee6d6' stroke-width='2'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/sentinel.css">
+  <link rel="stylesheet" href="/static/vendor/uPlot.min.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="i lg"><use href="/static/vendor/lucide-sprite.svg#shield"/></svg></div>
+      <div><div class="brand-name">SENTINEL</div><div class="brand-sub">Home network security</div></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">Operate</div>
+      {% set current = active_nav or page %}
+      {% for key, href, label, ic in pages %}
+        <a href="{{ href }}" class="{{ 'active' if current == key else '' }}">
+          <svg class="i"><use href="/static/vendor/lucide-sprite.svg#{{ ic }}"/></svg><span class="lbl">{{ label }}</span>
+          {% if key == 'threats' %}<span class="count" id="navThreatCount" hidden></span>{% endif %}
+        </a>
+        {% if key == 'threats' %}<div class="nav-label">Observe</div>{% endif %}
+      {% endfor %}
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sensor"><span class="pulse" id="sensorPulse"></span><span id="sensorLabel">Connecting</span></div>
+      <div class="sensor dim"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#server"/></svg>{{ sensor_label }}</div>
+      <form method="post" action="/logout" class="signout-form">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="sensor dim signout" type="submit" aria-label="Sign out" title="Sign out"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#log-out"/></svg>Sign out</button>
+      </form>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs"><span>Sentinel</span><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#chevron-right"/></svg>{% block crumbs %}<b>{{ self.title() }}</b>{% endblock %}</div>
+      <div class="spacer"></div>
+      {% if demo %}<span class="chip demo-badge" title="Every name, address and number on this page is made up. Nothing on your network is being read."><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#flask-conical"/></svg>Demo data</span>{% endif %}
+      <span class="chip net-chip"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#house"/></svg>{{ net_label }}</span>
+      <span class="clock" id="clock"></span>
+    </header>
+    <div class="content">
+      {% if empty %}
+        <div class="page-head"><div><h1>{{ self.title() }}</h1><p>{{ empty.title }}</p></div></div>
+        <div class="panel empty-state">
+          <div class="es-ico"><svg class="i xl"><use href="/static/vendor/lucide-sprite.svg#plug"/></svg></div>
+          <h2>{{ empty.title }}</h2>
+          <p class="es-shows"><b>What this page shows once it is on:</b> {{ empty.shows }}</p>
+          <div class="es-how">
+            <div class="es-how-h">To turn it on, open <span class="mono">sentinel.config.yaml</span> and set <span class="mono">enabled: true</span> in {{ 'one of these sections' if empty.turn_on|length > 1 else 'this section' }}, then restart:</div>
+            {% for section, why in empty.turn_on %}
+              <div class="es-sec"><span class="tag cyan mono">{{ section }}:</span><span>{{ why }}</span></div>
+            {% endfor %}
+          </div>
+          {% if empty.extra %}<p class="es-warn"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#triangle-alert"/></svg>{{ empty.extra }}</p>{% endif %}
+          <a class="btn es-btn" href="/integrations"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#plug"/></svg>See all integrations</a>
+        </div>
+      {% else %}
+        {% for text, section, tail in notes %}
+          <div class="banner note-bar"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#info"/></svg>
+            <div>{{ text }} <span class="tag cyan mono">{{ section }}</span> {{ tail }} <span class="dim">(in sentinel.config.yaml)</span></div></div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+      {% endif %}
+    </div>
+  </main>
+</div>
+<script src="/static/js/sentinel.js"></script>
+{% if not empty %}{% block scripts %}{% endblock %}{% endif %}
+</body>
+</html>

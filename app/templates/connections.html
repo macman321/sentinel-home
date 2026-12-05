@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Connections{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Global Connections</h1><p id="cSub">Every live connection to the internet, geolocated and checked against threat intelligence</p>
+    <div class="scope-tabs" style="margin:12px 0 0" id="scopeSeg" role="tablist" aria-label="Whose connections">
+  <button role="tab" data-scope="home" class="on" aria-selected="true">
+    <span class="st-ic"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#house"/></svg></span>
+    <span class="st-tx"><b>Whole home</b><small id="stHome">every device in the house</small></span></button>
+  <button role="tab" data-scope="mac" aria-selected="false">
+    <span class="st-ic"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#monitor"/></svg></span>
+    <span class="st-tx"><b>Just this machine</b><small id="stMac">with app names</small></span></button>
+</div></div>
+  <div class="actions">
+    <div class="seg" id="rangeSeg"><button data-h="1">1h</button><button data-h="24" class="on">24h</button></div>
+    <select class="sel" id="devSel" title="Filter by device"><option value="">All devices</option></select>
+    <span class="chip" id="srcChip" style="white-space:nowrap"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#satellite-dish"/></svg><span id="srcLabel">—</span></span></div>
+</div>
+
+<div class="grid g-4" style="margin-bottom:14px">
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#globe"/></svg>Live endpoints</div><div class="value" id="kLive">—</div><div class="foot" id="kLiveFoot">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#flag"/></svg>Countries</div><div class="value" id="kCc">—</div><div class="foot" id="kCcFoot">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#building"/></svg>Networks (ASNs)</div><div class="value" id="kAsn">—</div><div class="foot" id="kAsnFoot">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#shield-alert"/></svg>Threat-intel matches</div><div class="value" id="kIntel">—</div><div class="foot">Feodo · Spamhaus · URLhaus · ThreatFox</div></div>
+</div>
+<div class="grid g-main" style="margin-bottom:14px">
+  <div class="panel globe-panel" id="globePanel">
+    <div id="globe"></div>
+    <div class="g-styles" role="group" aria-label="Map style">
+      <button data-style="satellite" title="Satellite imagery"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#satellite"/></svg>Satellite</button>
+      <button data-style="dark" title="Dark street map"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#map"/></svg>Map</button>
+      <button data-style="classic" title="Night globe"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#moon"/></svg>Night</button>
+    </div>
+    <div class="g-ctrl" role="toolbar" aria-label="Globe controls">
+      <button id="gIn" title="Zoom in (+)"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#plus"/></svg></button>
+      <button id="gOut" title="Zoom out (−)"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#minus"/></svg></button>
+      <span class="g-sep"></span>
+      <button id="gHome" title="Back to home view (H)"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#locate-fixed"/></svg></button>
+      <button id="gSpin" title="Auto-rotate (R)"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#rotate-3d"/></svg></button>
+      <button id="gFull" title="Full screen (F)"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#maximize"/></svg></button>
+    </div>
+    <div class="g-alt" id="gAlt"></div>
+    <div class="g-tip" id="gTip" hidden></div>
+    <aside class="g-insp" id="gInsp" hidden data-focus></aside>
+    <div class="g-hint" id="gHint">Hover a connection for details · click it to fly down to satellite view · scroll to zoom toward the cursor</div>
+  </div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#building"/></svg><h3>Top networks</h3></div><div class="panel-b" id="orgs"></div>
+    <div class="panel-h" id="devH" style="border-top:1px solid var(--line)"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#monitor"/></svg><h3>Busiest devices</h3><span class="sub">click to filter</span></div><div class="panel-b flush scroll" style="max-height:330px;overflow:auto" id="devs"></div></div>
+</div>
+<div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#list"/></svg><h3 id="eTitle">Endpoints · last 24 h</h3><span class="sub" id="eSub">hover a row to highlight it on the globe · click to fly there</span></div>
+  <div class="panel-b flush scroll" style="max-height:520px;overflow:auto"><table class="t"><thead><tr><th>Remote</th><th>Network</th><th>Location</th><th>Ports</th><th id="whoTh">Devices</th><th>Traffic</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/vendor/globe.gl.min.js"></script>
+<script src="/static/js/page-connections.js"></script>
+{% endblock %}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} · Sentinel Home</title>
+  <link rel="stylesheet" href="/static/css/sentinel.css">
+</head>
+<body class="err-body">
+  <div class="panel empty-state err-card">
+    <div class="es-ico"><svg class="i xl"><use href="/static/vendor/lucide-sprite.svg#shield"/></svg></div>
+    <h2>{{ title }}</h2>
+    <p class="es-shows">{{ text }}</p>
+    <a class="btn es-btn" href="/"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#layout-dashboard"/></svg>Back to the dashboard</a>
+    <div class="dim mono" style="font-size:11px">{{ code }}</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Network Map{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Network Map</h1><p id="mapSub">Live topology · node size by role · halo by risk · particles show sensor traffic</p></div>
+  <div class="actions">
+    <div class="seg" id="layoutSeg"><button data-l="graph" class="on"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#waypoints"/></svg>&nbsp;Graph</button><button data-l="flow"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#network"/></svg>&nbsp;Flow</button></div>
+    <div class="seg" id="viewSeg"><button data-v="all" class="on">All devices</button><button data-v="risk">Risk only</button></div>
+    <button class="btn" id="btnFit"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#crosshair"/></svg>Recenter</button>
+  </div>
+</div>
+<div class="panel netmap" id="mapPanel">
+  <div class="scan-line"></div>
+  <div class="overlay">
+    <div class="legend-item"><i style="background:#2ee6d6"></i>Infrastructure</div>
+    <div class="legend-item"><i style="background:#4f8cff"></i>Computers &amp; mobile</div>
+    <div class="legend-item"><i style="background:#9d7bff"></i>IoT &amp; media</div>
+    <div class="legend-item"><i style="background:#ffb547"></i>Unidentified</div>
+    <div class="legend-item dim" style="margin-top:6px" id="mapStats"></div>
+  </div>
+  <div class="panel inspector" id="inspector"></div>
+  <div id="graph" style="position:absolute;inset:0"></div>
+  <div id="flow" class="scroll" style="position:absolute;inset:0;overflow:auto;display:none"></div>
+  <div class="overlay" id="flowLegend" style="display:none;left:auto;right:14px;top:auto;bottom:14px;text-align:right">
+    <div class="legend-item"><i style="background:#2ee6d6"></i>Inbound packets · live</div>
+    <div class="legend-item"><i style="background:#9d7bff"></i>Outbound packets · live</div>
+    <div class="legend-item dim"><i style="background:rgba(157,123,255,.45)"></i>Heartbeat · device is online</div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/vendor/force-graph.min.js"></script>
+<script src="/static/js/network-flow.js"></script>
+<script src="/static/js/page-network.js"></script>
+{% endblock %}

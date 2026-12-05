@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Automation{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Automation &amp; Response</h1><p>Detection rules, the approval queue and every action taken. Nothing changes on the firewall until you approve it</p></div>
+  <div class="actions"><span class="chip" id="enfChip"></span></div>
+</div>
+<div class="grid g-4" style="margin-bottom:14px">
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#hourglass"/></svg>Awaiting approval</div><div class="value" id="kP">—</div><div class="foot">proposed by you from a device page</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#lock"/></svg>Active containments</div><div class="value" id="kA">—</div><div class="foot" id="kAf">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#zap"/></svg>Rules enabled</div><div class="value" id="kR">—</div><div class="foot">trigger → scope → action</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#shield-check"/></svg>Protected hosts</div><div class="value" id="kX">—</div><div class="foot">gateway, this machine, your list</div></div>
+</div>
+<div class="grid g-main" style="margin-bottom:14px">
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#list-checks"/></svg><h3>Response queue</h3><span class="sub">every action auto-expires</span></div><div class="panel-b flush" id="queue"></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#shield-check"/></svg><h3>Guardrails</h3></div>
+    <div class="panel-b flush">
+      <div class="feed-stat"><svg class="i sm" style="color:var(--cyan)"><use href="/static/vendor/lucide-sprite.svg#user-check"/></svg><div class="grow">Human approval for every block<div class="dim">a rule that changes the firewall can never be set to automatic</div></div></div>
+      <div class="feed-stat"><svg class="i sm" style="color:var(--cyan)"><use href="/static/vendor/lucide-sprite.svg#timer"/></svg><div class="grow">Time-limited<div class="dim">quarantines expire (default 1 h) and are released automatically</div></div></div>
+      <div class="feed-stat"><svg class="i sm" style="color:var(--cyan)"><use href="/static/vendor/lucide-sprite.svg#lock-keyhole"/></svg><div class="grow">Protected hosts<div class="dim" id="protList"></div></div></div>
+      <div class="feed-stat"><svg class="i sm" style="color:var(--cyan)"><use href="/static/vendor/lucide-sprite.svg#gauge"/></svg><div class="grow">Blast-radius cap<div class="dim" id="capText"></div></div></div>
+      <div class="feed-stat"><svg class="i sm" style="color:var(--cyan)"><use href="/static/vendor/lucide-sprite.svg#scroll-text"/></svg><div class="grow">Full audit trail<div class="dim">every proposal, decision and release is logged</div></div></div>
+    </div></div>
+</div>
+<div class="panel" style="margin-bottom:14px"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#zap"/></svg><h3>Rules</h3><span class="sub">your preferences for each kind of event · in this release nothing is proposed automatically, you propose from a device page</span></div>
+  <div class="panel-b flush"><table class="t"><thead><tr><th>Rule</th><th>Trigger</th><th>Scope</th><th>Action</th><th>Mode</th><th>Enabled</th></tr></thead><tbody id="rules"></tbody></table></div></div>
+<div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#scroll-text"/></svg><h3>Audit log</h3></div><div class="panel-b flush scroll" style="max-height:320px;overflow:auto" id="audit"></div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/page-automation.js"></script>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Who's Home{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Who's Home</h1><p>Arrivals and departures from Wi-Fi presence · personal devices first</p></div>
+  <div class="actions"><div class="seg" id="rangeSeg"><button data-h="6">6 h</button><button data-h="24" class="on">24 h</button><button data-h="72">3 d</button><button data-h="168">7 d</button></div></div>
+</div>
+<div class="grid g-4" style="margin-bottom:14px">
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#smartphone"/></svg>Personal devices home</div><div class="value" id="kHome">—</div><div class="foot">phones, tablets, laptops online now</div></div>
+  <div class="panel kpi span-3"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#users"/></svg>Household</div><div id="peopleRow" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
+</div>
+<div class="panel">
+  <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#clock"/></svg><h3>Presence timeline</h3><span class="sub" id="tlSub"></span>
+    <div class="right"><div class="seg" id="whoSeg"><button data-v="personal" class="on">Personal</button><button data-v="all">All devices</button></div></div></div>
+  <div class="panel-b flush"><div id="timeline"></div></div>
+</div>
+<div class="banner" style="margin-top:14px"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#info"/></svg>
+  <div>Presence comes from this machine's ARP table (which devices answered recently). Phones with private Wi-Fi addresses can rotate their address and sleep their Wi-Fi, so some gaps are the phone dozing, not leaving. With the OPNsense or syslog integration on, phones are also named by their DHCP hostname. To give a device an owner, use the People &amp; Places page.</div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/page-presence.js"></script>{% endblock %}

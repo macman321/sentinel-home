@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Devices{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Device Inventory</h1><p id="invSub">Every device Sentinel has observed, with identity and risk</p></div>
+  <div class="actions">
+    <div class="search"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#search"/></svg><input class="input" id="q" placeholder="Filter by name, IP, MAC, vendor"></div>
+    <div class="seg" id="stateSeg"><button data-v="active" class="on">Active</button><button data-v="all">All</button><button data-v="risk">At risk</button></div>
+  </div>
+</div>
+<div class="panel"><div class="panel-b flush scroll" style="max-height:calc(100vh - 190px);overflow:auto">
+  <table class="t"><thead><tr><th>Device</th><th>IP address</th><th>MAC</th><th>Vendor</th><th>Risk</th><th>First seen</th><th>Last seen</th><th></th></tr></thead>
+  <tbody id="rows"></tbody></table>
+</div></div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/page-devices.js"></script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Device{% endblock %}
+{% block crumbs %}<a href="/devices">Devices</a><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#chevron-right"/></svg><b class="mono">{{ ip }}</b>{% endblock %}
+{% block content %}
+<div class="page-head" id="head" data-ip="{{ ip }}">
+  <div style="display:flex;gap:14px;align-items:center"><div class="dev-ico" id="hIco" style="width:44px;height:44px"></div>
+    <div><h1 id="hName">Loading</h1><p id="hSub"></p></div></div>
+  <div class="actions">
+    <button class="btn" id="btnScan"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#scan"/></svg>Port scan</button>
+    <button class="btn danger" id="btnQuar"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#lock"/></svg>Quarantine</button>
+  </div>
+</div>
+<form class="panel inline-ask" id="quarAsk" hidden>
+  <label for="quarReason"><b>Ask to quarantine this device.</b> Nothing is blocked yet: the request waits on the Automation page until you approve it there.</label>
+  <input id="quarReason" maxlength="300" value="Suspicious behaviour" autocomplete="off" aria-label="Reason for quarantine">
+  <div class="ia-act"><button class="btn" type="button" id="quarCancel">Cancel</button>
+    <button class="btn danger" type="submit"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#lock"/></svg>Send to approval queue</button></div>
+</form>
+<div class="grid g-3" style="margin-bottom:14px">
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#fingerprint"/></svg><h3>Identity</h3></div>
+    <div class="panel-b"><div class="kv" id="identity"></div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#gauge"/></svg><h3>Risk assessment</h3><div class="right" id="riskNum"></div></div>
+    <div class="panel-b flush" id="factors"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#pencil"/></svg><h3>Analyst notes</h3></div>
+    <div class="panel-b">
+      <textarea id="notes" maxlength="200" style="width:100%;height:96px;background:var(--bg-1);border:1px solid var(--line-2);border-radius:7px;color:var(--text);padding:10px;font:inherit;resize:none;outline:none" placeholder="Owner, location, purpose…"></textarea>
+      <button class="btn" id="btnNotes" style="margin-top:10px"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#save"/></svg>Save</button>
+    </div>
+  </div>
+</div>
+<div class="grid g-2" style="margin-bottom:14px">
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#radio"/></svg><h3>Identity evidence</h3><div class="right" id="idConf"></div></div>
+    <div class="panel-b flush" id="evidence"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#satellite-dish"/></svg><h3>Announced services</h3></div>
+    <div class="panel-b" id="services"></div>
+  </div>
+</div>
+<div class="panel" id="trafficPanel" style="margin-bottom:14px;display:none">
+  <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#activity"/></svg><h3>Traffic · 24 h</h3><span class="sub">from NetFlow and the DNS log</span></div>
+  <div class="panel-b"><div class="grid g-3"><div class="span-2"><div id="devChart"></div></div><div id="devDns"></div></div><div id="devDests" style="margin-top:14px"></div></div>
+</div>
+<div class="panel">
+  <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#scan-search"/></svg><h3>Exposed services</h3><span class="sub" id="scanTs"></span></div>
+  <div class="panel-b flush" id="ports"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/vendor/uPlot.iife.min.js"></script><script src="/static/js/page-device.js"></script>{% endblock %}

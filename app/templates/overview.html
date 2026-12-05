@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Security Overview</h1><p>Posture, exposure and live activity across the home network</p></div>
+  <div class="actions">
+    <button class="btn" id="btnRescan"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#radar"/></svg>Rescan network</button>
+  </div>
+</div>
+
+<div class="grid g-4" style="margin-bottom:14px">
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#monitor"/></svg>Active devices</div>
+    <div class="value" id="kDevices">—</div><div class="foot" id="kDevicesFoot">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#shield-alert"/></svg>Open findings</div>
+    <div class="value" id="kFindings">—</div><div class="foot" id="kFindingsFoot">&nbsp;</div></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#gauge"/></svg>Internet latency</div>
+    <div class="value"><span id="kLatency">—</span><small>ms</small></div><div class="foot" id="kLatencyFoot">&nbsp;</div>
+    <canvas class="spark" id="sparkLatency"></canvas></div>
+  <div class="panel kpi"><div class="label"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#activity"/></svg>Sensor throughput</div>
+    <div class="value" id="kThroughput">—</div><div class="foot"><span class="mono" id="kRx" style="color:var(--cyan)">↓ —</span><span class="mono" id="kTx" style="color:var(--violet)">↑ —</span></div>
+    <canvas class="spark" id="sparkTraffic"></canvas></div>
+</div>
+
+<div class="grid g-main" style="margin-bottom:14px">
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#shield-check"/></svg><h3>Security posture</h3><span class="sub" id="postureTs"></span></div>
+    <div class="panel-b">
+      <div class="gauge-wrap">
+        <div class="gauge"><canvas id="gauge" data-num="gaugeNum"></canvas><div class="center"><div class="num" id="gaugeNum">0</div><div class="grade" id="gaugeGrade">GRADE —</div></div></div>
+        <div>
+          <div class="dim" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">What's costing points</div>
+          <div id="breakdown"></div>
+          <div class="dim" style="font-size:11.5px;margin-top:10px">100 minus points per open finding: critical 20 · high 10 · medium 4 · low 1. Connection problems only count after <span id="sustainMin">5</span> minutes.</div>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span class="dim" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase">7-day trend</span><span class="dim" style="font-size:11.5px" id="trendRange"></span></div>
+        <canvas id="trend" style="width:100%;height:70px;display:block"></canvas>
+        <div id="changes" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#siren"/></svg><h3>Priority findings</h3><div class="right"><a class="btn" href="/threats">View all<svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#arrow-up-right"/></svg></a></div></div>
+    <div class="panel-b flush" id="topFindings"></div>
+  </div>
+</div>
+
+<div class="grid g-main">
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#activity"/></svg><h3>Live throughput</h3><span class="sub">{{ sensor_label }} · 1 s resolution</span>
+      <div class="right"><span class="legend-item"><i style="background:var(--cyan)"></i>Inbound</span><span class="legend-item"><i style="background:var(--violet)"></i>Outbound</span></div></div>
+    <div class="panel-b"><div id="liveChart" class="chart"></div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#layers"/></svg><h3>Device composition</h3><div class="right"><a class="btn" href="/devices">Inventory<svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#arrow-up-right"/></svg></a></div></div>
+    <div class="panel-b" id="composition"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/vendor/uPlot.iife.min.js"></script>
+<script src="/static/js/live-chart.js"></script>
+<script src="/static/js/page-overview.js"></script>
+{% endblock %}

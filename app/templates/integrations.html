@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Integrations{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Integrations</h1><p>Every data source Sentinel Home can use, whether it is on, and the one thing needed to turn it on</p></div>
+  <div class="actions"><span class="chip" id="sumChip"></span></div>
+</div>
+<div class="banner" style="margin-bottom:14px"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#info"/></svg>
+  <div>Everything is optional and off until you turn it on in <span class="mono">sentinel.config.yaml</span> (then restart). Integrations marked
+  <span class="tag" style="color:var(--amber);border-color:rgba(255,181,71,.4)">household data</span> watch what people in your home do: only use them on your own network, and tell the household.</div></div>
+<div class="grid g-2" id="groups"></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/page-integrations.js"></script>{% endblock %}

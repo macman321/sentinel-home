@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Perimeter{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Perimeter</h1><p>The firewall and its security engines, live, plus events your network devices report</p></div>
+  <div class="actions"><span class="chip" id="stageChip"></span></div>
+</div>
+
+<div class="grid g-4" id="kpis"></div>
+
+<div class="grid g-2" style="margin-top:14px">
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#brick-wall"/></svg><h3>Firewall</h3><span class="sub" id="fwSub"></span></div>
+    <div class="panel-b flush" id="fw"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#network"/></svg><h3>Network devices</h3><span class="sub" id="swSub"></span></div>
+    <div class="panel-b flush" id="sw"></div>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:14px">
+  <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#shield-check"/></svg><h3>Security engines</h3><span class="sub">every engine runs on the firewall, inline</span></div>
+  <div class="panel-b flush" id="svc"></div>
+</div>
+
+<div class="panel" style="margin-top:14px">
+  <div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#list"/></svg><h3>Network device event log</h3><span class="sub">link changes, admin logins and config saves that a switch or access point sends by syslog</span></div>
+  <div class="panel-b flush" id="swEvents"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/page-perimeter.js"></script>{% endblock %}

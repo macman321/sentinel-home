@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Health{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Network Health</h1><p>Continuous ping and DNS probes from this machine · 30-day history</p></div>
+  <div class="actions">
+    <div class="seg" id="rangeSeg"><button data-h="1">1 h</button><button data-h="6">6 h</button><button data-h="24" class="on">24 h</button><button data-h="168">7 d</button></div>
+    <button class="btn" id="btnRun"><svg class="i"><use href="/static/vendor/lucide-sprite.svg#refresh-cw"/></svg>Probe now</button>
+  </div>
+</div>
+<div class="grid g-4" style="margin-bottom:14px" id="pingCards"></div>
+<div class="grid g-main" style="margin-bottom:14px">
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#gauge"/></svg><h3>Latency</h3><span class="sub">round-trip, ms</span><div class="right" id="latLegend"></div></div><div class="panel-b"><div id="latChart"></div></div></div>
+  <div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#globe"/></svg><h3>DNS resolvers</h3></div><div class="panel-b flush" id="dns"></div></div>
+</div>
+<div class="panel"><div class="panel-h"><svg class="i sm"><use href="/static/vendor/lucide-sprite.svg#circle-check"/></svg><h3>Internet availability</h3><span class="sub" id="upSub"></span></div><div class="panel-b"><div id="upStrip" style="display:flex;gap:2px;height:28px"></div></div></div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/vendor/uPlot.iife.min.js"></script>
+<script src="/static/js/page-health.js"></script>
+{% endblock %}
