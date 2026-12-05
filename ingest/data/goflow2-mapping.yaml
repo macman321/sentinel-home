@@ -1,0 +1,52 @@
+# goflow2 mapping for OPNsense (FreeBSD ng_netflow) NetFlow v9.
+#
+# Bug: ng_netflow's template sends IN_BYTES(1)/IN_PKTS(2) followed by OUT_BYTES(23)/OUT_PKTS(24), and the OUT
+# counters are always 0 (its flows are one-directional). goflow2 writes both pairs into `bytes`/`packets` in
+# record order, so the zero OUT values overwrite the real ones and every flow reads bytes:0 packets:0.
+# https://github.com/netsampler/goflow2/issues/524 (open; mapping cannot rescue `bytes` itself, see the issue).
+# Workaround: copy the real IN counters into new fields; ingest/netflow.py prefers in_bytes/in_packets.
+# Verified on the wire 2026-10-29: template 256 = (8,4)(12,4)(15,4)(10,2)(14,2)(2,4)(1,4)(24,4)(23,4)...
+formatter:
+  fields:
+    - type
+    - time_received_ns
+    - sequence_num
+    - sampling_rate
+    - sampler_address
+    - time_flow_start_ns
+    - time_flow_end_ns
+    - bytes
+    - packets
+    - in_bytes
+    - in_packets
+    - src_addr
+    - dst_addr
+    - etype
+    - proto
+    - src_port
+    - dst_port
+    - in_if
+    - out_if
+    - tcp_flags
+  protobuf:
+    - name: in_bytes
+      index: 1001
+      type: varint
+    - name: in_packets
+      index: 1002
+      type: varint
+netflowv9:
+  mapping:
+    - field: 1
+      destination: in_bytes
+    - field: 2
+      destination: in_packets
+    - field: 34
+      destination: sampling_rate
+      endian: little
+ipfix:
+  mapping:
+    - field: 1
+      destination: in_bytes
+    - field: 2
+      destination: in_packets

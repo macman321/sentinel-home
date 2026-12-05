@@ -5,9 +5,9 @@ sentinel.config.yaml
 !.env.example
 
 # Runtime data: device lists, people, captures, password hash, logs
-data/
-logs/
-captures/
+/data/
+/logs/
+/captures/
 *.pcap
 *.pcapng
 *.sqlite
