@@ -16,4 +16,4 @@ pillow>=10
 # device names announced on the network (discovery.identity)
 zeroconf>=0.132
 # tests
-pytest==8.4.2
+pytest==9.0.3
