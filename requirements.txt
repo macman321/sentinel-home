@@ -9,7 +9,7 @@ PyYAML==6.0.3
 PyJWT==2.15.1
 cryptography==50.0.2
 # firewall API, threat-intel downloads
-requests==2.32.5
+requests==2.33.0
 maxminddb==2.8.2
 # map tiles (optional feature): compositing two tile layers
 pillow>=10
